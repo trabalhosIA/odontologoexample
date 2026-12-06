@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivora Dental Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, elegant occasion page for a boutique dental studio
+   IDEA the clinic's own printed welcome folder: stacked rounded panels on deep petrol green
+   PICTURE the smiling portrait filling the hero, service photos, the reception as the studio panel
+   COLOUR petrol #073F3D ground, ivory #F4F0E8 panels, champagne #F1E4CF reserved for booking CTAs
+   TYPE Cormorant Garamond display + Manrope text
+   LAYOUT laptop: hero text 42% / portrait right; 4 cards; photo + overlay card. phone: stacked, portrait under headline */
+:root{
+  --color-brand:#073F3D;--color-brand-deep:#052F2E;--color-brand-soft:#1B5B56;--color-brand-hover:#0D514D;--color-brand-active:#063633;--color-brand-line:#6D9690;
+  --color-champagne:#F1E4CF;--color-champagne-hover:#E7D6BC;--color-ivory:#F4F0E8;--color-ivory-warm:#EDE7DC;--color-white:#FBFAF6;--color-sand:#D8CBB8;
+  --color-text:#171D1B;--color-text-muted:#5F645D;--color-text-on-dark:#F7F3EA;--color-border-light:#D9D3C8;--color-border-dark:#7B9A94;
+  --color-success:#47765D;--color-error:#A64F49;--color-focus:#D7B98F;
+  --font-display:"Cormorant Garamond",Georgia,serif;--font-body:Manrope,Inter,Arial,sans-serif;
+  --radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:26px;--radius-pill:999px;
+  --border-thin:1px solid rgba(244,240,232,.32);
+  --shadow-card:0 5px 18px rgba(16,37,34,.08);--shadow-focus:0 0 0 3px rgba(215,185,143,.34);
+  --gutter:32px;--t-fast:140ms ease;--t:220ms ease;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#031F1E;color:var(--color-text-on-dark);font:400 16px/1.55 var(--font-body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;box-shadow:var(--shadow-focus)}
+.shell{width:min(100% - 2*var(--gutter),1440px);margin:0 auto;padding:12px 0 24px;display:grid;gap:10px}
+.panel{position:relative;border:var(--border-thin);border-radius:var(--radius-xl);overflow:hidden}
+h1,h2,h3{font-weight:400;margin:0}
+em{font-style:italic}
+.serif{font-family:var(--font-display);letter-spacing:-.02em;line-height:1;text-wrap:balance}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:11px 14px 11px 24px;border:1px solid transparent;border-radius:var(--radius-pill);font:600 13px/1.2 var(--font-body);letter-spacing:.01em;cursor:pointer;text-decoration:none;transition:background-color var(--t),color var(--t),border-color var(--t),transform var(--t-fast)}
+.btn:active{transform:translateY(1px)}
+.btn-light{color:var(--color-brand-deep);background:var(--color-champagne)}
+.btn-light:hover{background:var(--color-champagne-hover)}
+.btn-dark{color:var(--color-text-on-dark);background:var(--color-brand)}
+.btn-dark:hover{background:var(--color-brand-hover)}
+.btn-ghost{color:var(--color-text-on-dark);background:transparent;border-color:var(--color-brand-line)}
+.btn-ghost:hover{border-color:var(--color-text-on-dark)}
+.round{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--color-brand);color:var(--color-text-on-dark);transition:background-color var(--t),transform var(--t)}
+.round svg.i{width:16px;height:16px;stroke-width:1.8}
+.btn-light .round{width:28px;height:28px}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:500;text-decoration:none;border-bottom:0}
+.tlink span{border-bottom:1px solid currentColor;padding-bottom:3px}
+.tlink:hover span{border-color:var(--color-champagne);color:var(--color-champagne)}
+
+/* header */
+.hdr{position:relative;z-index:3;display:flex;align-items:center;gap:28px;padding:22px clamp(18px,3.4vw,44px)}
+.brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;padding-right:28px;border-right:1px solid var(--color-brand-line)}
+.brand b{font:400 30px/1 var(--font-display);letter-spacing:.2em;margin-right:-.2em}
+.brand small{font:500 9.5px/1 var(--font-body);letter-spacing:.26em;margin-top:6px;margin-right:-.26em;opacity:.85}
+.nav{display:flex;gap:6px;flex:1}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:13px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:rgba(247,243,234,.88);position:relative}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.nav a:hover{color:#fff}.nav a:hover::after{transform:scaleX(1)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--color-brand-line);background:transparent;color:inherit;cursor:pointer;place-items:center}
+
+/* hero */
+.hero{background:var(--color-brand);min-height:clamp(560px,52vw,740px);display:flex;flex-direction:column}
+.hero-img{position:absolute;inset:0 0 0 auto;width:62%;margin:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.hero-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--color-brand) 0%,rgba(7,63,61,.82) 14%,rgba(7,63,61,0) 42%),linear-gradient(0deg,rgba(5,47,46,.35),rgba(5,47,46,0) 30%)}
+.hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:min(46%,600px);padding:20px clamp(18px,3.4vw,44px) clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(46px,5.6vw,84px);line-height:.95;letter-spacing:-.025em}
+.hero p{font-size:clamp(15px,1.3vw,18px);line-height:1.45;margin:22px 0 32px;max-width:24em;color:rgba(247,243,234,.9)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+/* services */
+.ivory{background:var(--color-ivory);color:var(--color-text);border-color:rgba(244,240,232,.5)}
+.services{padding:clamp(24px,3.4vw,44px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
+.sec-head h2{font-size:clamp(36px,3.8vw,54px)}
+.sec-head p{margin:0;max-width:30em;color:var(--color-text-muted);font-size:15px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;text-align:left;padding:8px 8px 18px;border:1px solid var(--color-border-light);border-radius:var(--radius-lg);background:var(--color-white);box-shadow:var(--shadow-card);color:inherit;font:inherit;cursor:pointer;transition:transform var(--t),border-color var(--t),box-shadow var(--t)}
+.card:hover{transform:translateY(-3px);border-color:var(--color-sand);box-shadow:0 12px 28px rgba(16,37,34,.12)}
+.card:hover .round{background:var(--color-brand-hover);transform:translateX(3px)}
+.card:active{transform:translateY(-1px)}
+.card img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:var(--radius-md)}
+.card h3{font:500 17px/1.2 var(--font-body);margin:16px 10px 6px}
+.card p{margin:0 10px 16px;font-size:13.5px;line-height:1.5;color:var(--color-text-muted);flex:1}
+.card .round{margin:0 10px}
+
+/* studio */
+.studio{min-height:clamp(560px,46vw,660px);background:var(--color-brand-deep);display:grid;grid-template-rows:1fr auto;padding:clamp(16px,2.4vw,28px);gap:18px}
+.studio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.studio::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,47,46,.55),rgba(5,47,46,0) 55%);pointer-events:none}
+.glass{position:relative;align-self:start;width:min(100%,400px);padding:clamp(22px,2.4vw,32px);border:1px solid rgba(247,243,234,.3);border-radius:var(--radius-lg);background:rgba(7,63,61,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.glass h2{font-size:clamp(36px,3.4vw,48px);margin-bottom:20px}
+.feat{list-style:none;margin:0;padding:0}
+.feat li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:12px 0}
+.feat li+li{border-top:1px solid rgba(247,243,234,.22)}
+.feat .ic{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(247,243,234,.45);border-radius:50%}
+.feat b{display:block;font-weight:500;font-size:15px}
+.feat span{font-size:13px;color:rgba(247,243,234,.8);line-height:1.4}
+.bar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:stretch}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid rgba(247,243,234,.3);border-radius:var(--radius-lg);background:rgba(5,47,46,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.metric{display:flex;align-items:center;gap:14px;padding:16px clamp(14px,2vw,26px)}
+.metric+.metric{border-left:1px solid rgba(247,243,234,.22)}
+.metric svg.i{width:30px;height:30px;stroke-width:1.2}
+.metric strong{font:400 30px/1 var(--font-display)}
+.metric span{font-size:13px;line-height:1.3}
+.bar .btn{min-height:auto;padding:14px 16px 14px 24px;border-radius:var(--radius-lg);font-size:14px;gap:16px}
+
+/* visit stages */
+.steps{padding:clamp(24px,3.4vw,44px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{padding:24px;border:1px solid var(--color-border-light);border-radius:var(--radius-lg);background:var(--color-ivory-warm)}
+.step .n{font:italic 400 44px/1 var(--font-display);color:var(--color-brand-soft)}
+.step h3{font:500 17px/1.25 var(--font-body);margin:14px 0 6px}
+.step p{margin:0;font-size:14.5px;color:var(--color-text-muted)}
+.step small{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--color-brand)}
+
+/* contact + footer */
+.contact{background:var(--color-brand);padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.contact h2{font-size:clamp(36px,3.8vw,54px)}
+.contact p{color:rgba(247,243,234,.88);max-width:30em}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0}
+.info dt{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--color-sand);margin-bottom:4px}
+.info dd{margin:0;font-size:15px}
+.info dd span{white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:18px 6px 0;font-size:13px;color:rgba(247,243,234,.66)}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.foot a:hover{color:var(--color-text-on-dark)}
+
+/* modal */
+dialog{width:min(100% - 24px,560px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--radius-xl);background:var(--color-ivory);color:var(--color-text);overflow:auto}
+dialog::backdrop{background:rgba(3,31,30,.72);backdrop-filter:blur(3px)}
+.m-in{padding:clamp(22px,4vw,36px)}
+.m-top{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:6px}
+.m-top h2{font-size:clamp(32px,4vw,40px)}
+.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--color-border-light);background:var(--color-white);color:var(--color-text);cursor:pointer;display:grid;place-items:center}
+.x:hover{border-color:var(--color-brand-soft)}
+.lead{margin:0 0 20px;color:var(--color-text-muted);font-size:14.5px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+input[type=date].input{height:48px}
+label,legend{font-size:13px;font-weight:600;color:var(--color-text)}
+.req{color:var(--color-error)}
+.input{width:100%;min-height:48px;padding:12px 15px;color:var(--color-text);background:var(--color-white);border:1px solid var(--color-border-light);border-radius:var(--radius-md);font:400 16px/1.4 var(--font-body)}
+.input:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-color:var(--color-brand-soft)}
+.input[aria-invalid=true]{border-color:var(--color-error)}
+.err{font-size:13px;color:var(--color-error);min-height:0}
+.err:empty{display:none}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg label{position:relative;font-weight:500}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--color-border-light);border-radius:var(--radius-pill);background:var(--color-white);cursor:pointer;transition:background-color var(--t),border-color var(--t)}
+.seg input:checked+span{background:var(--color-brand);border-color:var(--color-brand);color:var(--color-text-on-dark)}
+.seg input:focus-visible+span{outline:2px solid var(--color-focus);outline-offset:2px}
+.m-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.m-foot small{font-size:13px;color:var(--color-text-muted)}
+.done{text-align:left}
+.done .ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--color-success);color:#fff;margin-bottom:18px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:20px 0;padding:18px;border-radius:var(--radius-md);background:var(--color-white);border:1px solid var(--color-border-light);font-size:14.5px}
+.done dt{color:var(--color-text-muted)}.done dd{margin:0;font-weight:500}
+.note{font-size:13px;color:rgba(247,243,234,.6);text-align:center;margin:0}
+
+@media (max-width:1023px){
+  :root{--gutter:24px}
+  .nav a{padding:0 9px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-body{width:min(54%,560px)}
+  .hero-img{width:66%}
+  .bar{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav{display:none;position:absolute;top:calc(100% - 8px);left:12px;right:12px;flex-direction:column;padding:8px;background:var(--color-brand-deep);border:var(--border-thin);border-radius:var(--radius-lg)}
+  .nav.open{display:flex}
+  .menu-btn{display:grid;margin-left:auto}
+  .hdr{gap:12px}
+  .hdr .btn{padding-left:18px}
+}
+@media (max-width:639px){
+  :root{--gutter:12px;--radius-xl:20px;--radius-lg:16px}
+  .hdr{padding:16px}
+  .brand{border:0;padding-right:0}
+  .brand b{font-size:24px}
+  .hdr .btn .lbl{display:none}
+  .hdr .btn{padding:0;width:44px}
+  .hero{min-height:0}
+  .hero-body{width:100%;padding:8px 18px 26px}
+  .hero h1{font-size:clamp(42px,12vw,52px)}
+  .hero-img{position:relative;width:auto;height:auto;margin:0 10px 10px;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/4.2;order:2}
+  .hero-img::before{background:none}
+  .acts .btn{flex:1 1 100%}
+  .grid4{grid-template-columns:1fr}
+  .card{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr auto;column-gap:4px;padding:8px}
+  .card img{grid-row:1/4;height:100%;aspect-ratio:auto}
+  .card h3{margin:8px 8px 4px;font-size:16px}
+  .card p{margin:0 8px 10px;font-size:13px}
+  .card .round{margin:0 8px 6px}
+  .studio{min-height:0;padding:0;background:var(--color-brand);gap:0}
+  .studio>img{position:relative;height:auto;aspect-ratio:4/3.4;object-position:72% 50%}
+  .studio::before{display:none}
+  .glass{width:auto;margin:-40px 10px 10px;background:var(--color-brand-deep);backdrop-filter:none}
+  .bar{padding:0 10px 10px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--color-brand-deep);backdrop-filter:none}
+  .metric{padding:14px}
+  .metric+.metric{border-left:0}
+  .metric:nth-child(2){border-left:1px solid rgba(247,243,234,.22)}
+  .metric:nth-child(3){grid-column:1/-1;border-top:1px solid rgba(247,243,234,.22)}
+  .grid3{grid-template-columns:1fr}
+  .info,.row2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14.5 15c2.6-.6 5.2.9 6 4"/></symbol>
+  <symbol id="chair" viewBox="0 0 24 24"><path d="M6 4c1.5 0 2 1 2.3 2.5L9.5 12h7.5a2 2 0 0 1 0 4H9.6a2 2 0 0 1-2-1.6L5.2 6.4C5 5 5.3 4 6 4zM12 16v4M8 20h8"/></symbol>
+  <symbol id="tooth" viewBox="0 0 24 24"><path d="M7.5 3.5c1.7 0 2.6.9 4.5.9s2.8-.9 4.5-.9c2.4 0 4 2 3.6 5-.4 2.6-1.6 3.7-2 6.2-.4 2.7-.8 5.8-2.3 5.8-1.8 0-1.6-5-3.8-5s-2 5-3.8 5c-1.5 0-1.9-3.1-2.3-5.8-.4-2.5-1.6-3.6-2-6.2-.4-3 1.2-5 3.6-5z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<main class="shell">
+  <section class="panel hero" aria-label="Apresentação">
+    <header class="hdr">
+      <a class="brand" href="#top" aria-label="Nivora Dental Studio, início"><b>NIVORA</b><small>DENTAL STUDIO</small></a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#estudio">Tecnologia</a>
+        <a href="#estudio">Estúdio</a>
+        <a href="#visita">Sua visita</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><svg class="i"><use href="#menu"/></svg></button>
+      <button class="btn btn-light" type="button" data-book><span class="lbl">Agendar visita</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </header>
+    <figure class="hero-img"><img src="img/hero.jpg" alt="Mulher sorrindo, relaxada, sentada na cadeira do consultório" fetchpriority="high"></figure>
+    <div class="hero-body" id="top">
+      <h1 class="serif">Um cuidado lindamente <em>pessoal.</em></h1>
+      <p>Odontologia moderna em um ambiente calmo, pensado em cada detalhe para você se sentir à vontade.</p>
+      <div class="acts">
+        <button class="btn btn-light" type="button" data-book>Agendar visita <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <a class="tlink" href="#estudio"><span>Conhecer o estúdio</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel ivory services" id="tratamentos" aria-labelledby="t-serv">
+    <div class="sec-head">
+      <h2 class="serif" id="t-serv">Cuidado para <em>cada</em> sorriso.</h2>
+      <p>Quatro caminhos de tratamento, todos começando por uma conversa sem pressa e um plano claro.</p>
+    </div>
+    <div class="grid4" id="cards"></div>
+  </section>
+
+  <section class="panel studio" id="estudio" aria-labelledby="t-stu">
+    <img src="img/studio.jpg" alt="Recepção do Nivora Dental Studio, com parede verde-petróleo, balcão em pedra clara e plantas" loading="lazy">
+    <div class="glass">
+      <h2 class="serif" id="t-stu">Uma clínica mais <em>calma.</em></h2>
+      <ul class="feat">
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#laptop"/></svg></span><div><b>Planejamento digital</b><span>Escaneamento 3D e simulação do resultado antes de começar.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#team"/></svg></span><div><b>Equipe dedicada</b><span>As mesmas pessoas acompanham você do início ao fim.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#chair"/></svg></span><div><b>Salas silenciosas</b><span>Luz natural, isolamento acústico e tempo reservado só para você.</span></div></li>
+      </ul>
+    </div>
+    <div class="bar">
+      <div class="metrics">
+        <div class="metric"><svg class="i" aria-hidden="true"><use href="#tooth"/></svg><strong>4</strong><span>caminhos de tratamento</span></div>
+        <div class="metric"><svg class="i" aria-hidden="true"><use href="#cal"/></svg><strong>3</strong><span>etapas de visita</span></div>
+        <div class="metric"><svg class="i" aria-hidden="true"><use href="#team"/></svg><strong>1</strong><span>equipe de cuidado</span></div>
+      </div>
+      <button class="btn btn-light" type="button" data-book><svg class="i" aria-hidden="true"><use href="#cal"/></svg>Planejar sua visita<span class="round" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button>
+    </div>
+  </section>
+
+  <section class="panel ivory steps" id="visita" aria-labelledby="t-vis">
+    <div class="sec-head">
+      <h2 class="serif" id="t-vis">Sua visita, em <em>três</em> etapas.</h2>
+      <p>Você sabe o que vai acontecer em cada encontro, quanto tempo leva e qual é o próximo passo.</p>
+    </div>
+    <ol class="grid3" style="list-style:none;margin:0;padding:0">
+      <li class="step"><div class="n">i.</div><h3>Conversa e avaliação</h3><p>Ouvimos o que incomoda e o que você deseja, fazemos o exame clínico e as fotos.</p><small>Cerca de 60 minutos</small></li>
+      <li class="step"><div class="n">ii.</div><h3>Plano digital</h3><p>Apresentamos o escaneamento 3D, as opções de tratamento, prazos e valores por escrito.</p><small>Cerca de 40 minutos</small></li>
+      <li class="step"><div class="n">iii.</div><h3>Tratamento e acompanhamento</h3><p>Sessões marcadas com antecedência e retornos de manutenção no ritmo indicado para você.</p><small>Conforme o plano</small></li>
+    </ol>
+  </section>
+
+  <section class="panel contact" id="contato" aria-labelledby="t-con">
+    <div>
+      <h2 class="serif" id="t-con">Vamos marcar um <em>primeiro</em> encontro?</h2>
+      <p>Conte rapidamente o que você procura. Nossa recepção retorna para confirmar o melhor horário.</p>
+      <button class="btn btn-light" type="button" data-book>Agendar visita <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <dl class="info">
+      <div><dt>Endereço</dt><dd>Rua das Amoreiras, 120<br>Pinheiros, São Paulo</dd></div>
+      <div><dt>Telefone e WhatsApp</dt><dd><a href="tel:+551155550142"><span>(11) 5555-0142</span></a></dd></div>
+      <div><dt>Horários</dt><dd>Seg. a sex., <span>8h – 20h</span><br>Sábado, <span>9h – 13h</span></dd></div>
+      <div><dt>E-mail</dt><dd>ola@nivora.example</dd></div>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Nivora Dental Studio · Responsável técnico: CRO a informar</span>
+    <nav aria-label="Rodapé"><a href="#tratamentos">Tratamentos</a><a href="#estudio">Estúdio</a><a href="#visita">Sua visita</a><a href="#contato">Contato</a></nav>
+  </footer>
+  <p class="note">Endereço, telefone, horários e durações são exemplos para esta demonstração.</p>
+</main>
+
+<dialog id="book" aria-labelledby="m-title">
+  <div class="m-in" id="m-form">
+    <div class="m-top"><h2 class="serif" id="m-title">Agendar uma <em>visita</em></h2><button class="x" type="button" data-close aria-label="Fechar"><svg class="i"><use href="#close"/></svg></button></div>
+    <p class="lead">Leva menos de um minuto. Confirmamos o horário por telefone ou WhatsApp.</p>
+    <form id="f" novalidate>
+      <div class="fld"><label for="nome">Nome completo <span class="req" aria-hidden="true">*</span></label><input class="input" id="nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><span class="err" id="e-nome"></span></div>
+      <div class="row2">
+        <div class="fld"><label for="tel">Telefone <span class="req" aria-hidden="true">*</span></label><input class="input" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+        <div class="fld"><label for="data">Data preferida</label><input class="input" id="data" name="data" type="date" aria-describedby="e-data"><span class="err" id="e-data"></span></div>
+      </div>
+      <div class="fld"><label for="trat">Tratamento de interesse</label><select class="input" id="trat" name="trat"></select></div>
+      <fieldset><legend>Melhor período</legend>
+        <div class="seg">
+          <label><input type="radio" name="per" value="Manhã" checked><span>Manhã</span></label>
+          <label><input type="radio" name="per" value="Tarde"><span>Tarde</span></label>
+          <label><input type="radio" name="per" value="Noite"><span>Noite</span></label>
+        </div>
+      </fieldset>
+      <div class="m-foot"><small><span class="req">*</span> campos obrigatórios</small><button class="btn btn-dark" type="submit">Solicitar horário <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    </form>
+  </div>
+  <div class="m-in done" id="m-done" hidden>
+    <div class="m-top"><span class="ok"><svg class="i"><use href="#check"/></svg></span><button class="x" type="button" data-close aria-label="Fechar"><svg class="i"><use href="#close"/></svg></button></div>
+    <h2 class="serif" tabindex="-1" id="d-title" style="font-size:36px">Pedido registrado.</h2>
+    <dl id="d-sum"></dl>
+    <p class="lead">Esta página é uma demonstração: nenhum dado foi enviado. No site da clínica, a recepção receberia este pedido e retornaria para confirmar.</p>
+    <button class="btn btn-dark" type="button" data-close>Fechar</button>
+  </div>
+</dialog>
+
+<script>
+{
+const services=[
+  {id:'smile',t:'Design de sorriso',d:'Forma, cor e proporção planejadas com simulação digital antes de qualquer etapa.',a:'Close de um sorriso natural'},
+  {id:'implant',t:'Implantes',d:'Reposição de dentes com implante e coroa, do planejamento por tomografia à prótese final.',a:'Implante dentário com coroa apoiado sobre pedra'},
+  {id:'aligner',t:'Alinhadores invisíveis',d:'Placas transparentes e removíveis, com acompanhamento a cada fase do movimento.',a:'Alinhador transparente em close'},
+  {id:'care',t:'Prevenção',d:'Check-up, limpeza profissional e orientação para manter o sorriso saudável.',a:'Espelho e sonda odontológicos sobre bancada'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+$('#cards').innerHTML=services.map(s=>`<button class="card" type="button" data-book="${s.id}" aria-label="${s.t}: agendar avaliação"><img src="img/${s.id}.jpg" alt="${s.a}" loading="lazy"><h3>${s.t}</h3><p>${s.d}</p><span class="round" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button>`).join('');
+$('#trat').innerHTML='<option value="">Ainda não sei, quero uma avaliação</option>'+services.map(s=>`<option value="${s.id}">${s.t}</option>`).join('');
+
+const nav=$('#nav'),mb=$('.menu-btn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+const dlg=$('#book'),f=$('#f'),formV=$('#m-form'),doneV=$('#m-done');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+let opener=null;
+function openBook(svc,btn){
+  opener=btn;formV.hidden=false;doneV.hidden=true;
+  $('#data').min=today();
+  if(svc)$('#trat').value=svc;
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  setTimeout(()=>$('#nome').focus(),30);
+}
+function closeBook(){dlg.close?dlg.close():dlg.removeAttribute('open')}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-book]');if(b){openBook(b.dataset.book,b);return}
+  if(e.target.closest('[data-close]'))closeBook();
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeBook()});
+dlg.addEventListener('close',()=>{if(opener)opener.focus()});
+
+function setErr(id,msg){const el=$('#'+id);el.setAttribute('aria-invalid',msg?'true':'false');$('#e-'+id).textContent=msg}
+function validate(){
+  let ok=true;const n=$('#nome').value.trim(),t=$('#tel').value.replace(/\D/g,''),d=$('#data').value;
+  if(n.length<3){setErr('nome','Informe seu nome para sabermos como chamar você.');ok=false}else setErr('nome','');
+  if(t.length<10||t.length>11){setErr('tel','Informe um telefone com DDD, por exemplo (11) 91234-5678.');ok=false}else setErr('tel','');
+  if(d&&d<today()){setErr('data','Escolha uma data a partir de hoje.');ok=false}else setErr('data','');
+  return ok;
+}
+$('#tel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v});
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!validate()){const bad=f.querySelector('[aria-invalid=true]');if(bad)bad.focus();return}
+  const fd=new FormData(f),svc=services.find(s=>s.id===fd.get('trat'));
+  const d=fd.get('data');const dt=d?new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):'A combinar';
+  $('#d-sum').innerHTML=[['Nome',fd.get('nome')],['Telefone',fd.get('tel')],['Tratamento',svc?svc.t:'Avaliação inicial'],['Data',dt],['Período',fd.get('per')]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  formV.hidden=true;doneV.hidden=false;$('#d-title').focus();f.reset();['nome','tel','data'].forEach(i=>setErr(i,''));
+});
+}
+</script>
+</body>
+</html>
